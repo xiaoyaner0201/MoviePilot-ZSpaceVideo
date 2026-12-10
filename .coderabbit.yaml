@@ -36,7 +36,7 @@ reviews:
     - path: "plugins.v3/zspacevideo/core/**"
       instructions: |
         Plugin backend. It drives zspace-cli (pinned by version, size and SHA-256) and can delete
-        media: every delete path must go through the safety checks in tests/test_delete_safety.py (path
+        media: every delete path must go through the safety checks in tests/v3/zspacevideo/test_delete_safety.py (path
         mapping inside the configured library, explicit confirmation). Flag shell=True, unvalidated paths
         passed to the CLI, and credentials or tokens written to logs.
     - path: "plugins.v3/zspacevideo/__init__.py"
