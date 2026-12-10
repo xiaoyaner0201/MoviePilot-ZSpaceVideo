@@ -36,9 +36,13 @@ reviews:
     - path: "plugins.v3/zspacevideo/core/**"
       instructions: |
         Plugin backend. It drives zspace-cli (pinned by version, size and SHA-256) and can delete
-        media: every delete path must go through the safety checks in tests/v3/zspacevideo/test_delete_safety.py (path
-        mapping inside the configured library, explicit confirmation). Flag shell=True, unvalidated paths
-        passed to the CLI, and credentials or tokens written to logs.
+        media. Two delete paths exist and both are intended: manual delete (preview, then the user
+        confirms; only here may files with an unrecognised season be included, via confirm_unknown_season)
+        and scheduled auto-delete (watch_service.run_auto: only after the buffer period, never includes
+        unrecognised-season files, anything it cannot classify is skipped and kept). Both must stay inside
+        the configured library mappings and keep the guarantees tested in
+        tests/v3/zspacevideo/test_delete_safety.py. Flag shell=True, unvalidated paths passed to the CLI,
+        and credentials or tokens written to logs.
     - path: "plugins.v3/zspacevideo/__init__.py"
       instructions: |
         MoviePilot plugin entry. plugin_version must match package.v3.json (checked in CI);
